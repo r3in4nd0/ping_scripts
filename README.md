@@ -1,9 +1,11 @@
 ## Segurança: Prevenção de Injeção de Comandos
 
-Ao lidar com entradas de usuários, é fundamental validar e sanitizar os dados para evitar ataques de injeção de comandos. Veja exemplos de scripts em Python:
+Ao receber entradas de usuários, é essencial validar e sanitizar os dados para evitar ataques de injeção de comandos. Veja abaixo exemplos práticos em Python:
+
+---
 
 ### Script 1: **Inseguro**
-Este script é vulnerável, pois executa diretamente o que o usuário digita:
+Este script é vulnerável porque executa diretamente o que o usuário digita:
 ```python
 import os
 
@@ -11,7 +13,11 @@ ip = input("Digite o IP ou domínio para pingar: ")
 command = f"ping {ip}"
 os.system(command)
 ```
-> **Risco:** Um atacante pode digitar `8.8.8.8; ls -la` e executar comandos arbitrários.
+> **Risco:** Um atacante pode digitar `8.8.8.8; ls -la` e executar comandos maliciosos.
+
+**Como testar:**
+- **Teste 1 (entrada normal):** Digite `8.8.8.8`. O script executa o ping normalmente.
+- **Teste 2 (ataque):** Digite `8.8.8.8; ls -la`. O script executa o ping e depois o comando `ls -la`, mostrando que a entrada não foi validada.
 
 ---
 
@@ -42,6 +48,10 @@ if is_valid_ipv4(ip_ou_dominio):
 else:
     print(f"\nO endereço '{ip_ou_dominio}' não é um IP")
 ```
+**Como testar:**
+- **Teste 1 (entrada normal):** Digite `8.8.8.8`. O script reconhece como IP válido e executa o ping.
+- **Teste 2 (entrada inválida):** Digite `8.8.8`. O script informa que não é um IP válido.
+- **Teste 3 (ataque):** Digite `8.8.8.8; ls -la`. O script bloqueia a entrada e não executa comandos maliciosos.
 
 ---
 
@@ -60,3 +70,11 @@ try:
 except ValueError:
     print(f"\nO endereço '{ip_ou_dominio}' não é um IP.")
 ```
+**Como testar:**
+- **Teste 1 (entrada normal):** Digite `8.8.8.8`. O script reconhece como IP válido e executa o ping.
+- **Teste 2 (entrada inválida):** Digite `exemplo.com`. O script informa que não é um IP válido.
+- **Teste 3 (ataque):** Digite `8.8.8.8; ls -la`. O script detecta a entrada inválida e não executa comandos, garantindo segurança.
+
+---
+
+> **Dica:** Sempre utilize validação adequada para proteger seu sistema contra
